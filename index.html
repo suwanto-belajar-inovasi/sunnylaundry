@@ -7,12 +7,12 @@
     <style>
         /* Desain Sangat Ramah Lansia: Kontras Tinggi, Font Super Besar, Garis Jelas */
         :root {
-            --primary: #1e3a8a; /* Biru yang sangat gelap untuk kontras maksimal */
-            --success: #14532d; /* Hijau yang sangat gelap */
-            --bg: #f8fafc; /* Abu-abu sangat terang agar mata tidak cepat lelah */
+            --primary: #1e3a8a;
+            --success: #14532d;
+            --bg: #f8fafc;
             --card: #ffffff;
-            --border: #64748b; /* Abu-abu gelap untuk garis kotak agar terlihat jelas */
-            --text: #000000; /* Hitam pekat untuk teks utama */
+            --border: #64748b;
+            --text: #000000;
         }
         
         body {
@@ -22,23 +22,22 @@
             padding: 15px 10px;
             margin: 0;
             line-height: 1.5;
-            font-size: 20px; /* Font dasar diperbesar menjadi 20px */
+            font-size: 20px;
         }
         
         .container {
-            max-width: 650px; /* Sedikit lebih lebar agar tidak sesak */
+            max-width: 650px;
             margin: 0 auto;
             padding-bottom: 40px;
         }
         
-        /* UPDATE: Judul dibuat super tebal (bold) dan lebih besar */
         h2 {
             text-align: center;
             color: var(--primary);
             font-size: 2.2rem;
             margin-bottom: 30px;
-            font-weight: 900; /* Ketebalan maksimal */
-            text-transform: uppercase; /* Huruf kapital semua agar tegas */
+            font-weight: 900;
+            text-transform: uppercase;
             letter-spacing: 1px;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
         }
@@ -49,7 +48,7 @@
             border-radius: 16px;
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
             margin-bottom: 25px;
-            border: 2px solid #cbd5e1; /* Garis batas kartu lebih jelas */
+            border: 2px solid #cbd5e1;
         }
         
         .form-group {
@@ -59,25 +58,24 @@
         label {
             display: block;
             margin-bottom: 10px;
-            font-weight: 800; /* Label isian ditebalkan */
-            font-size: 1.3rem; /* Label lebih besar */
+            font-weight: 800;
+            font-size: 1.3rem;
             color: #000000;
         }
         
         input, select, textarea {
             width: 100%;
-            padding: 18px; /* Area ketuk sangat besar untuk jari */
-            border: 3px solid var(--border); /* Garis tepi isian sangat tebal dan jelas */
+            padding: 18px;
+            border: 3px solid var(--border);
             border-radius: 12px;
             box-sizing: border-box;
-            font-size: 1.2rem; /* Teks di dalam isian lebih besar */
+            font-size: 1.2rem;
             background-color: #ffffff;
             color: #000000;
             font-weight: bold;
             transition: all 0.3s ease;
         }
         
-        /* Warna berubah drastis saat diklik agar orang tua tahu mereka sedang mengisi kolom tersebut */
         input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: #2563eb;
@@ -94,7 +92,6 @@
             flex: 1;
         }
         
-        /* UPDATE: Bagian per Pos dibuat seperti blok terpisah yang sangat jelas */
         .pos-section {
             border: 3px solid var(--primary);
             margin-bottom: 35px;
@@ -107,7 +104,7 @@
         .pos-title {
             font-weight: 900;
             font-size: 1.5rem;
-            margin-top: -35px; /* Menarik judul ke atas garis border */
+            margin-top: -35px;
             margin-bottom: 20px;
             background-color: var(--primary);
             color: white;
@@ -126,12 +123,12 @@
         
         button {
             width: 100%;
-            padding: 20px; /* Area ketuk tombol sangat raksasa */
+            padding: 20px;
             border: none;
             border-radius: 16px;
             font-weight: 900;
             cursor: pointer;
-            font-size: 1.4rem; /* Teks tombol super besar */
+            font-size: 1.4rem;
             color: white;
             box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
             text-transform: uppercase;
@@ -142,12 +139,12 @@
         }
         
         .btn-generate {
-            background-color: #2563eb; /* Biru terang untuk tombol utama */
+            background-color: #2563eb;
             border: 3px solid #1e3a8a;
         }
         
         .btn-wa {
-            background-color: #16a34a; /* Hijau terang untuk WA */
+            background-color: #16a34a;
             border: 3px solid #14532d;
             margin-top: 10px;
         }
@@ -198,13 +195,12 @@
         <textarea id="hasilLaporan" readonly placeholder="Hasil teks akan muncul di sini otomatis setelah tombol BUAT LAPORAN ditekan..."></textarea>
         
         <div class="button-group">
-            <button class="btn-wa" onclick="salinDanBukaWA()">✅ 2. BUKA WHATSAPP</button>
+            <button class="btn-wa" onclick="salinDanBukaWA()">✅ 2. SALIN TEKS KE WHATSAPP</button>
         </div>
     </div>
 </div>
 
 <script>
-    // Membuat form Pos 1 sampai 5 secara otomatis
     const posContainer = document.getElementById('posContainer');
     let posHTML = '';
     
@@ -244,12 +240,12 @@
     }
     posContainer.innerHTML = posHTML;
 
-    // Logika menyusun laporan
     function generateReport() {
         const bulan = document.getElementById('bulan').value || '...';
         const tanggal = document.getElementById('tanggal').value || '...';
         
-        let teksLaporan = `Lap Cek Aset SSB\n${bulan} (1x per pekan)\nFormat isian : Tgl,Jam, Nama Petugas\n\n`;
+        // UPDATE: Judul diberi bintang (*) agar bold di WA, teks panduan dihapus
+        let teksLaporan = `*Lap Cek Aset SSB*\n${bulan} (1x per pekan)\n\n`;
 
         for (let i = 1; i <= 5; i++) {
             const jMulai = document.getElementById(`jamMulai${i}`).value || '...';
@@ -257,22 +253,17 @@
             const petugas = document.getElementById(`petugas${i}`).value || '...';
             const status = document.getElementById(`status${i}`).value;
 
-            // Gabungkan jam mulai dan selesai
             const jamGabung = `${jMulai}-${jSelesai}`;
 
             teksLaporan += `${i}.Pos ${i} = ${status}\n`;
-            teksLaporan += `${tanggal},  ${jamGabung},  ${petugas}\n`;
-            teksLaporan += `\n`; // Jarak antar pos
+            teksLaporan += `${tanggal}, ${jamGabung}, ${petugas}\n\n`; 
         }
 
-        // Tambahkan keterangan di baris paling bawah
         teksLaporan += `👍 : Aman\n❗: Ada Temuan untuk disalin ke whatsapp`;
 
-        // Tampilkan ke dalam kotak teks
         document.getElementById('hasilLaporan').value = teksLaporan.trim();
     }
 
-    // Logika menyalin dan membuka WhatsApp
     function salinDanBukaWA() {
         const laporan = document.getElementById('hasilLaporan').value;
         if (!laporan) {
