@@ -195,7 +195,7 @@
         <textarea id="hasilLaporan" readonly placeholder="Hasil teks akan muncul di sini otomatis setelah tombol BUAT LAPORAN ditekan..."></textarea>
         
         <div class="button-group">
-            <button class="btn-wa" onclick="salinDanBukaWA()">✅ 2. SALIN TEKS KE WHATSAPP</button>
+            <button class="btn-wa" onclick="salinLaporan()">✅ 2. SALIN HASIL LAPORAN</button>
         </div>
     </div>
 </div>
@@ -244,7 +244,6 @@
         const bulan = document.getElementById('bulan').value || '...';
         const tanggal = document.getElementById('tanggal').value || '...';
         
-        // UPDATE: Judul diberi bintang (*) agar bold di WA, teks panduan dihapus
         let teksLaporan = `*Lap Cek Aset SSB*\n${bulan} (1x per pekan)\n\n`;
 
         for (let i = 1; i <= 5; i++) {
@@ -264,16 +263,17 @@
         document.getElementById('hasilLaporan').value = teksLaporan.trim();
     }
 
-    function salinDanBukaWA() {
+    // UPDATE: Hanya menyalin teks, tidak membuka WhatsApp
+    function salinLaporan() {
         const laporan = document.getElementById('hasilLaporan').value;
         if (!laporan) {
-            alert('Silakan tekan tombol BUAT LAPORAN terlebih dahulu!');
+            alert('Silakan tekan tombol 1. BUAT LAPORAN terlebih dahulu!');
             return;
         }
 
         navigator.clipboard.writeText(laporan).then(() => {
-            const textEncoded = encodeURIComponent(laporan);
-            window.open(`https://wa.me/?text=${textEncoded}`, '_blank');
+            // Tampilkan pesan berhasil disalin
+            alert('✅ Teks berhasil disalin! Silakan buka WhatsApp dan tempel (paste) pesannya.');
         }).catch(err => {
             alert('Gagal menyalin teks otomatis, silakan salin manual dari kotak teks.');
         });
