@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Cek Aset SSB</title>
+    <style>
+        /* Desain Minimalis dan Elegan */
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #334155;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 15px;
+            margin: 0;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        h2 {
+            text-align: center;
+            color: #0f172a;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .pos-section {
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .pos-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            color: white;
+            transition: opacity 0.2s;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .btn-generate {
+            background-color: var(--primary);
+        }
+        .btn-wa {
+            background-color: var(--success);
+        }
+        textarea#hasilLaporan {
+            height: 250px;
+            resize: vertical;
+            background-color: #f1f5f9;
+            font-family: monospace;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Laporan Cek Aset SSB</h2>
+
+    <div class="card">
+        <div class="form-group">
+            <label>Bulan & Tahun Laporan</label>
+            <input type="text" id="bulan" value="APRIL 2026" placeholder="Contoh: APRIL 2026">
+        </div>
+        <div class="form-group">
+            <label>Tanggal Pengecekan</label>
+            <input type="text" id="tanggal" placeholder="Contoh: 8 April">
+        </div>
+    </div>
+
+    <div class="card" id="posContainer">
+        </div>
+
+    <div class="card">
+        <div class="button-group">
+            <button class="btn-generate" onclick="generateReport()">Buat Laporan</button>
+        </div>
+        <textarea id="hasilLaporan" readonly placeholder="Hasil laporan akan muncul di sini..."></textarea>
+        <div class="button-group">
+            <button class="btn-wa" onclick="salinDanBukaWA()">Salin & Buka WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Membuat form Pos 1 sampai 5 secara otomatis
+    const posContainer = document.getElementById('posContainer');
+    let posHTML = '';
+    
+    for (let i = 1; i <= 5; i++) {
+        posHTML += `
+        <div class="pos-section">
+            <div class="pos-title">Pos ${i}</div>
+            <div class="form-group">
+                <label>Jam</label>
+                <input type="text" id="jam${i}" placeholder="Contoh: 10:00-10:20">
+            </div>
+            <div class="form-group">
+                <label>Nama Petugas</label>
+                <input type="text" id="petugas${i}" placeholder="Contoh: Darmin, Eko">
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select id="status${i}">
+                    <option value="👍">👍 Aman</option>
+                    <option value="❗">❗ Ada Temuan</option>
+                </select>
+            </div>
+        </div>
+        `;
+    }
+    posContainer.innerHTML = posHTML;
+
+    // Logika untuk menyusun teks laporan
+    function generateReport() {
+        const bulan = document.getElementById('bulan').value || 'Bulan/Tahun';
+        const tanggal = document.getElementById('tanggal').value || 'Tanggal';
+        
+        let teksLaporan = `Lap Cek Aset SSB\n${bulan} (1x per pekan)\nFormat isian : Tgl,Jam, Nama Petugas\n\n`;
+
+        for (let i = 1; i <= 5; i++) {
+            const jam = document.getElementById(`jam${i}`).value || '...';
+            const petugas = document.getElementById(`petugas${i}`).value || '...';
+            const status = document.getElementById(`status${i}`).value;
+
+            teksLaporan += `${i}.Pos ${i} = ${status}\n`;
+            teksLaporan += `${tanggal}, ${jam}, ${petugas}\n`;
+            teksLaporan += `\n`; // Baris kosong antar Pos
+        }
+
+        // Menghapus spasi/enter berlebih di akhir
+        document.getElementById('hasilLaporan').value = teksLaporan.trim();
+    }
+
+    // Logika untuk menyalin teks dan mengarahkan ke WhatsApp
+    function salinDanBukaWA() {
+        const laporan = document.getElementById('hasilLaporan').value;
+        if (!laporan) {
+            alert('Silakan buat laporan terlebih dahulu!');
+            return;
+        }
+
+        // Salin ke clipboard
+        navigator.clipboard.writeText(laporan).then(() => {
+            // Encode teks untuk URL WhatsApp
+            const textEncoded = encodeURIComponent(laporan);
+            // Buka WhatsApp (bisa diganti dengan nomor tujuan spesifik jika ada, misal: wa.me/62812.../?text=)
+            window.open(`https://wa.me/?text=${textEncoded}`, '_blank');
+        }).catch(err => {
+            alert('Gagal menyalin teks: ' + err);
+        });
+    }
+</script>
+
+</body>
+</html>
