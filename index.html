@@ -5,133 +5,168 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form Cek Aset SSB</title>
     <style>
-        /* Desain Ramah Lansia / Orang Tua: Elegan, Bersih, Font Besar */
+        /* Desain Sangat Ramah Lansia: Kontras Tinggi, Font Super Besar, Garis Jelas */
         :root {
-            --primary: #1d4ed8; /* Biru tua yang kontras */
-            --success: #15803d; /* Hijau tua yang kontras */
-            --bg: #f0fdf4; /* Latar belakang sangat lembut */
+            --primary: #1e3a8a; /* Biru yang sangat gelap untuk kontras maksimal */
+            --success: #14532d; /* Hijau yang sangat gelap */
+            --bg: #f8fafc; /* Abu-abu sangat terang agar mata tidak cepat lelah */
             --card: #ffffff;
-            --border: #cbd5e1;
-            --text: #1e293b;
+            --border: #64748b; /* Abu-abu gelap untuk garis kotak agar terlihat jelas */
+            --text: #000000; /* Hitam pekat untuk teks utama */
         }
+        
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg);
             color: var(--text);
-            padding: 10px;
+            padding: 15px 10px;
             margin: 0;
-            line-height: 1.6;
-            font-size: 18px; /* Font dasar lebih besar */
+            line-height: 1.5;
+            font-size: 20px; /* Font dasar diperbesar menjadi 20px */
         }
+        
         .container {
-            max-width: 600px; /* Sedikit lebih lebar */
+            max-width: 650px; /* Sedikit lebih lebar agar tidak sesak */
             margin: 0 auto;
-            padding-bottom: 30px;
+            padding-bottom: 40px;
         }
+        
+        /* UPDATE: Judul dibuat super tebal (bold) dan lebih besar */
         h2 {
             text-align: center;
             color: var(--primary);
-            font-size: 1.8rem;
-            margin-bottom: 25px;
-            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 900; /* Ketebalan maksimal */
+            text-transform: uppercase; /* Huruf kapital semua agar tegas */
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
         }
+        
         .card {
             background: var(--card);
             padding: 25px 20px;
             border-radius: 16px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-            margin-bottom: 20px;
-            border: 1px solid var(--border);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            border: 2px solid #cbd5e1; /* Garis batas kartu lebih jelas */
         }
+        
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
+        
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: #334155;
+            margin-bottom: 10px;
+            font-weight: 800; /* Label isian ditebalkan */
+            font-size: 1.3rem; /* Label lebih besar */
+            color: #000000;
         }
+        
         input, select, textarea {
             width: 100%;
-            padding: 14px; /* Area ketuk lebih besar */
-            border: 2px solid var(--border);
-            border-radius: 10px;
+            padding: 18px; /* Area ketuk sangat besar untuk jari */
+            border: 3px solid var(--border); /* Garis tepi isian sangat tebal dan jelas */
+            border-radius: 12px;
             box-sizing: border-box;
-            font-size: 1.1rem; /* Teks input lebih besar */
-            background-color: #f8fafc;
+            font-size: 1.2rem; /* Teks di dalam isian lebih besar */
+            background-color: #ffffff;
+            color: #000000;
+            font-weight: bold;
             transition: all 0.3s ease;
         }
-        input:focus, select:focus {
+        
+        /* Warna berubah drastis saat diklik agar orang tua tahu mereka sedang mengisi kolom tersebut */
+        input:focus, select:focus, textarea:focus {
             outline: none;
-            border-color: var(--primary);
-            background-color: #ffffff;
-            box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.15);
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
         }
+        
         .time-row {
             display: flex;
             gap: 15px;
         }
+        
         .time-col {
             flex: 1;
         }
+        
+        /* UPDATE: Bagian per Pos dibuat seperti blok terpisah yang sangat jelas */
         .pos-section {
-            border-left: 6px solid var(--primary);
-            padding-left: 15px;
-            margin-bottom: 30px;
-            background-color: #f8fafc;
-            padding: 15px;
-            border-radius: 0 12px 12px 0;
+            border: 3px solid var(--primary);
+            margin-bottom: 35px;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
+        
         .pos-title {
-            font-weight: bold;
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: var(--primary);
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 5px;
+            font-weight: 900;
+            font-size: 1.5rem;
+            margin-top: -35px; /* Menarik judul ke atas garis border */
+            margin-bottom: 20px;
+            background-color: var(--primary);
+            color: white;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-transform: uppercase;
         }
+        
         .button-group {
             display: flex;
-            flex-direction: column; /* Tombol bertumpuk ke bawah agar penuh */
-            gap: 15px;
-            margin-top: 25px;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
         }
+        
         button {
             width: 100%;
-            padding: 16px; /* Area ketuk sangat besar */
+            padding: 20px; /* Area ketuk tombol sangat raksasa */
             border: none;
-            border-radius: 12px;
-            font-weight: bold;
+            border-radius: 16px;
+            font-weight: 900;
             cursor: pointer;
-            font-size: 1.2rem; /* Teks tombol sangat jelas */
+            font-size: 1.4rem; /* Teks tombol super besar */
             color: white;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+            text-transform: uppercase;
         }
+        
         button:active {
-            transform: scale(0.98); /* Efek saat ditekan */
+            transform: scale(0.96);
         }
+        
         .btn-generate {
-            background-color: var(--primary);
+            background-color: #2563eb; /* Biru terang untuk tombol utama */
+            border: 3px solid #1e3a8a;
         }
+        
         .btn-wa {
-            background-color: var(--success);
+            background-color: #16a34a; /* Hijau terang untuk WA */
+            border: 3px solid #14532d;
+            margin-top: 10px;
         }
+        
         textarea#hasilLaporan {
-            height: 300px;
+            height: 250px;
             resize: vertical;
             background-color: #f1f5f9;
             font-family: monospace;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             margin-top: 20px;
-            border: 2px dashed var(--primary);
+            border: 3px dashed var(--primary);
         }
+        
         .help-text {
-            font-size: 0.9rem;
-            color: #64748b;
-            margin-top: -5px;
-            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
             display: block;
         }
     </style>
@@ -139,70 +174,69 @@
 <body>
 
 <div class="container">
-    <h2>📋 Form Cek Aset SSB</h2>
+    <h2>📋 FORM CEK ASET SSB</h2>
 
     <div class="card">
         <div class="form-group">
-            <label>Bulan & Tahun</label>
+            <label>📅 Bulan & Tahun</label>
             <input type="text" id="bulan" value="APRIL 2026" placeholder="Contoh: APRIL 2026">
         </div>
         <div class="form-group">
-            <label>Tanggal Pengecekan</label>
-            <span class="help-text">Contoh: 8 April</span>
+            <label>📆 Tanggal Pengecekan</label>
+            <span class="help-text">Contoh isian: 8 April</span>
             <input type="text" id="tanggal" placeholder="Ketik tanggal di sini...">
         </div>
     </div>
 
-    <div class="card" id="posContainer">
-        </div>
+    <div id="posContainer"></div>
 
     <div class="card">
         <div class="button-group">
-            <button class="btn-generate" onclick="generateReport()">⬇️ Buat Laporan ⬇️</button>
+            <button class="btn-generate" onclick="generateReport()">⬇️ 1. BUAT LAPORAN ⬇️</button>
         </div>
         
-        <textarea id="hasilLaporan" readonly placeholder="Hasil teks akan muncul di sini otomatis..."></textarea>
+        <textarea id="hasilLaporan" readonly placeholder="Hasil teks akan muncul di sini otomatis setelah tombol BUAT LAPORAN ditekan..."></textarea>
         
         <div class="button-group">
-            <button class="btn-wa" onclick="salinDanBukaWA()">✅ Salin & Buka WhatsApp</button>
+            <button class="btn-wa" onclick="salinDanBukaWA()">✅ 2. BUKA WHATSAPP</button>
         </div>
     </div>
 </div>
 
 <script>
-    // Membuat form Pos 1 sampai 5 secara otomatis dengan input jam yang bersahabat
+    // Membuat form Pos 1 sampai 5 secara otomatis
     const posContainer = document.getElementById('posContainer');
     let posHTML = '';
     
     for (let i = 1; i <= 5; i++) {
         posHTML += `
         <div class="pos-section">
-            <div class="pos-title">📌 Pos ${i}</div>
+            <div class="pos-title">📌 POS ${i}</div>
             
             <div class="form-group">
-                <label>Pilih Waktu (Jam)</label>
+                <label>⏰ Pilih Waktu (Jam)</label>
                 <div class="time-row">
                     <div class="time-col">
-                        <span class="help-text">Mulai</span>
+                        <span class="help-text">Jam Mulai:</span>
                         <input type="time" id="jamMulai${i}">
                     </div>
                     <div class="time-col">
-                        <span class="help-text">Selesai</span>
+                        <span class="help-text">Jam Selesai:</span>
                         <input type="time" id="jamSelesai${i}">
                     </div>
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Nama Petugas</label>
-                <input type="text" id="petugas${i}" placeholder="Siapa yang bertugas?">
+                <label>👮 Nama Petugas</label>
+                <input type="text" id="petugas${i}" placeholder="Ketik nama petugas...">
             </div>
 
             <div class="form-group">
-                <label>Status Pemeriksaan</label>
+                <label>🔍 Status Pemeriksaan</label>
                 <select id="status${i}">
-                    <option value="👍">👍 Aman</option>
-                    <option value="❗">❗ Ada Temuan</option>
+                    <option value="👍">👍 AMAN</option>
+                    <option value="❗">❗ ADA TEMUAN</option>
                 </select>
             </div>
         </div>
@@ -227,12 +261,12 @@
             const jamGabung = `${jMulai}-${jSelesai}`;
 
             teksLaporan += `${i}.Pos ${i} = ${status}\n`;
-            teksLaporan += `${tanggal}, ${jamGabung}, ${petugas}\n`;
+            teksLaporan += `${tanggal},  ${jamGabung},  ${petugas}\n`;
             teksLaporan += `\n`; // Jarak antar pos
         }
 
         // Tambahkan keterangan di baris paling bawah
-        teksLaporan += `👍 : Aman\n❗: Ada Temuan untuk disalin ke whatasapp`;
+        teksLaporan += `👍 : Aman\n❗: Ada Temuan untuk disalin ke whatsapp`;
 
         // Tampilkan ke dalam kotak teks
         document.getElementById('hasilLaporan').value = teksLaporan.trim();
@@ -250,7 +284,7 @@
             const textEncoded = encodeURIComponent(laporan);
             window.open(`https://wa.me/?text=${textEncoded}`, '_blank');
         }).catch(err => {
-            alert('Gagal menyalin teks, silakan salin manual.');
+            alert('Gagal menyalin teks otomatis, silakan salin manual dari kotak teks.');
         });
     }
 </script>
